@@ -1,3 +1,5 @@
+// для подсчета необходимо перейти на вкладку "Все"
+
 let allMarketGroups = document.querySelectorAll('section[class^="bb-"')
 
 let allMarketButtons = []
@@ -24,7 +26,7 @@ for (let marketGroup of [...allMarketGroups]) {
     }
 
     if (marketGroup.children[1] == undefined) continue
-    let buttons = marketGroup.children[1].querySelectorAll('button')
+    let buttons = marketGroup.children[1].querySelectorAll('button:not([aria-label]):not(:has(> svg))')
     allMarketButtons.push(...buttons)
 }
 
